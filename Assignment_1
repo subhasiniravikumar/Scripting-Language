@@ -1,0 +1,208 @@
+1.open elective 1st question course registration system
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registration System</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f4f6f9; margin:20px;}
+    h2 {color:#2c3e50;}
+    .box {background:#fff; padding:15px; margin-bottom:15px;
+          border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    ul {list-style-type:none; padding:0;}
+    li {padding:6px; border-bottom:1px solid #ddd;}
+    button {margin-top:10px; padding:8px 15px; border:none;
+            background:#3498db; color:#fff; border-radius:5px; cursor:pointer;}
+    button:hover {background:#2980b9;}
+  </style>
+  <script>
+    let courses = [
+      {id: 1, name: "AI Basics", seats: 2, prereq: ""},
+      {id: 2, name: "ML Advanced", seats: 1, prereq: "AI Basics"},
+      {id: 3, name: "Data Science", seats: 3, prereq: ""}
+    ];
+    let registered = [];
+
+    function registerCourse() {
+      let courseId = parseInt(document.getElementById("courseSelect").value);
+      let course = courses.find(c => c.id === courseId);
+
+      if (course.seats <= 0) {
+        alert(" Course full!");
+        return;
+      }
+      if (registered.includes(course.name)) {
+        alert("Already registered for " + course.name);
+        return;
+      }
+      if (course.prereq && !registered.includes(course.prereq)) {
+        alert(" You must complete prerequisite: " + course.prereq);
+        return;
+      }
+
+      course.seats--;
+      registered.push(course.name);
+      alert(Registered for ${course.name}. Seats left: ${course.seats});
+      displayCourses();
+      displayRegistrations();
+    }
+
+    function displayCourses() {
+      let list = document.getElementById("courseList");
+      list.innerHTML = "";
+      courses.forEach(c => {
+        list.innerHTML += <li><b>${c.name}</b> - Seats: ${c.seats} - Prereq: ${c.prereq || "None"}</li>;
+      });
+    }
+
+    function displayRegistrations() {
+      let regList = document.getElementById("myCourses");
+      regList.innerHTML = registered.length ? "" : "<i>No courses registered yet</i>";
+      registered.forEach(r => {
+        regList.innerHTML += <li>${r}</li>;
+      });
+    }
+
+    window.onload = () => {
+      displayCourses();
+      displayRegistrations();
+    };
+  </script>
+</head>
+<body>
+  <h2>Course Registration System</h2>
+
+  <div class="box">
+    <h3>Available Courses</h3>
+    <ul id="courseList"></ul>
+  </div>
+
+  <div class="box">
+    <h3>Register for a Course</h3>
+    <select id="courseSelect">
+      <option value="1">AI Basics</option>
+      <option value="2">ML Advanced</option>
+      <option value="3">Data Science</option>
+    </select>
+    <button onclick="registerCourse()">Register</button>
+  </div>
+
+  <div class="box">
+    <h3>My Registrations</h3>
+    <ul id="myCourses"></ul>
+  </div>
+</body>
+</html>
+
+
+2.Four digit number validator
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four-Digit Number Validator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f9fafc; padding:30px; }
+    h2 { color:#2c3e50; }
+    input { padding:8px; font-size:16px; border:1px solid #ccc; border-radius:5px; }
+    button { padding:8px 15px; background:#3498db; color:white; border:none; 
+             border-radius:5px; cursor:pointer; margin-left:5px; }
+    button:hover { background:#2980b9; }
+    #msg { margin-top:10px; font-weight:bold; }
+    .error { color:#e74c3c; }
+    .success { color:#27ae60; }
+  </style>
+  <script>
+    function validateNumber() {
+      let num = document.getElementById("number").value;
+      let msg = document.getElementById("msg");
+
+      if(!/^\d{4}$/.test(num)) {
+        msg.innerHTML = "Enter exactly 4 digits!";
+        msg.className = "error";
+        return;
+      }
+      if(num[0] === '0') {
+        msg.innerHTML = "First digit cannot be zero!";
+        msg.className = "error";
+        return;
+      }
+      for(let i = 0; i < 3; i++) {
+        if(num[i] >= num[i+1]) {
+          msg.innerHTML = " Digits must be strictly ascending!";
+          msg.className = "error";
+          return;
+        }
+      }
+      msg.innerHTML = "Valid number!";
+      msg.className = "success";
+    }
+  </script>
+</head>
+<body>
+  <h2>Four-Digit Number Validator</h2>
+  <input type="text" id="number" maxlength="4" placeholder="Enter 4-digit number">
+  <button onclick="validateNumber()">Validate</button>
+  <div id="msg"></div>
+</body>
+</html>
+
+
+3. Image animation
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Image Animation</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background:#f9fafc; }
+  h2 { color:#2c3e50; }
+  #myImage {
+    width: 200px;
+    opacity: 0.5;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+  #myImage:hover { transform: scale(1.05); }
+  button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover { background:#2980b9; }
+</style>
+</head>
+<body>
+  <h2>Portfolio Image</h2>
+  <img id="myImage" src="https://via.placeholder.com/200" alt="Design">
+  <br><br>
+  <button id="animateBtn">Animate Image</button>
+
+  <script>
+    let expanded = false;
+    $("#animateBtn").click(function(){
+      if(!expanded){
+        $("#myImage").animate({ opacity: 1, width: "300px" }, 800);
+        $(this).text("Shrink Image");
+      } else {
+        $("#myImage").animate({ opacity: 0.5, width: "200px" }, 800);
+        $(this).text("Animate Image");
+      }
+      expanded = !expanded;
+    });
+  </script>
+</body>
+</html>
+
